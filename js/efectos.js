@@ -8,6 +8,7 @@
 
 // ===================== 1. EFECTO "VIAJE" =====================
 function efectoViaje() {
+  // Un lienzo del tamaño de la pantalla, encima de todo
   const lienzo = document.createElement("canvas");
   lienzo.className = "kx-viaje";
   lienzo.width = window.innerWidth;
@@ -19,17 +20,18 @@ function efectoViaje() {
   const cx = lienzo.width / 2, cy = lienzo.height / 2;
   const color = getComputedStyle(document.body).getPropertyValue("--cyan").trim() || "#5eead4";
 
+  // 260 estrellas en direcciones al azar
   const estrellas = [];
   for (let i = 0; i < 260; i++) {
     estrellas.push({ angulo: Math.random() * Math.PI * 2, dist: Math.random() * 60 + 5, vel: Math.random() * 0.8 + 0.4 });
   }
 
-  const duracion = 1200;
+  const duracion = 1200;   // milisegundos
   const inicio = performance.now();
 
   function cuadro(ahora) {
-    const t = Math.min((ahora - inicio) / duracion, 1);
-    const fuerza = Math.sin(t * Math.PI);
+    const t = Math.max(0, Math.min((ahora - inicio) / duracion, 1));   // de 0 a 1
+    const fuerza = Math.sin(t * Math.PI);                  // sube y luego baja
     pincel.clearRect(0, 0, lienzo.width, lienzo.height);
     pincel.fillStyle = "rgba(0, 0, 0, " + (0.55 * fuerza) + ")";
     pincel.fillRect(0, 0, lienzo.width, lienzo.height);
@@ -39,7 +41,7 @@ function efectoViaje() {
     for (const e of estrellas) {
       e.dist += e.vel * (4 + 60 * fuerza);
       if (e.dist > Math.max(cx, cy) * 1.5) e.dist = Math.random() * 40;
-      const largo = 6 + 140 * fuerza * e.vel;
+      const largo = 6 + 140 * fuerza * e.vel;   // entre más rápido, más se estira
       const x1 = cx + Math.cos(e.angulo) * e.dist, y1 = cy + Math.sin(e.angulo) * e.dist;
       const x2 = cx + Math.cos(e.angulo) * (e.dist + largo), y2 = cy + Math.sin(e.angulo) * (e.dist + largo);
       pincel.globalAlpha = fuerza * 0.9;
@@ -55,8 +57,8 @@ function efectoViaje() {
 }
 
 // ===================== 2. NÚMEROS QUE CUENTAN =====================
-const yaEscrito = new WeakMap();
-const conteos = new WeakMap();
+const yaEscrito = new WeakMap();   // lo que yo escribí, para no contar dos veces
+const conteos = new WeakMap();     // conteo en curso de cada número
 
 function contarHasta(elemento, textoFinal) {
   const numeros = textoFinal.match(/\d+(\.\d+)?/g);
@@ -67,8 +69,8 @@ function contarHasta(elemento, textoFinal) {
   const inicio = performance.now();
 
   function cuadro(ahora) {
-    const t = Math.min((ahora - inicio) / duracion, 1);
-    const suave = 1 - Math.pow(1 - t, 3);
+    const t = Math.max(0, Math.min((ahora - inicio) / duracion, 1));
+    const suave = 1 - Math.pow(1 - t, 3);   // empieza rápido y frena al final
     const texto = textoFinal.replace(/\d+(\.\d+)?/g, (n) => {
       const decimales = (n.split(".")[1] || "").length;
       return (parseFloat(n) * suave).toFixed(decimales);
@@ -86,13 +88,14 @@ function vigilarNumeros() {
       const elemento = cambio.target.nodeType === 3 ? cambio.target.parentElement : cambio.target;
       if (!elemento || !elemento.matches(".tile-val strong")) continue;
       const texto = elemento.textContent;
-      if (yaEscrito.get(elemento) === texto) continue;
+      if (yaEscrito.get(elemento) === texto) continue;   // ese cambio lo hice yo
       contarHasta(elemento, texto);
     }
   });
   vigilante.observe(document.querySelector(".right-panel") || document.body,
     { childList: true, characterData: true, subtree: true });
 
+  // Al abrir la página también cuentan una vez
   document.querySelectorAll(".tile-val strong").forEach(el => contarHasta(el, el.textContent));
 }
 
@@ -103,7 +106,7 @@ function ondaEscaneo(colorSemaforo) {
   const svg = document.getElementById("kuxtal-human-svg");
   if (!svg) return;
   const color = COLOR_ONDA[colorSemaforo] || getComputedStyle(document.body).getPropertyValue("--cyan").trim();
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 3; i++) {   // 3 anillos, uno tras otro
     const anillo = document.createElementNS("http://www.w3.org/2000/svg", "circle");
     anillo.setAttribute("cx", "200");
     anillo.setAttribute("cy", "250");
@@ -116,6 +119,7 @@ function ondaEscaneo(colorSemaforo) {
   }
 }
 
+// El peor color de una evaluación (sin depender de otros archivos)
 function peorDeLista(resultados) {
   const orden = { verde: 0, amarillo: 1, rojo: 2 };
   let peor = "verde";
@@ -159,6 +163,7 @@ function prepararGlobito() {
     nodo.addEventListener("mouseenter", (e) => { llenar(nodo); mover(e.clientX, e.clientY); });
     nodo.addEventListener("mousemove", (e) => mover(e.clientX, e.clientY));
     nodo.addEventListener("mouseleave", esconder);
+    // Con teclado (Tab) también aparece
     nodo.addEventListener("focus", () => {
       const caja = nodo.getBoundingClientRect();
       llenar(nodo); mover(caja.right, caja.top);
@@ -175,6 +180,18 @@ function ponerPlaneta() {
   planeta.className = "kx-planeta";
   planeta.innerHTML = '<div class="kx-superficie"></div><div class="kx-nubes"></div><div class="kx-sombra"></div>';
   fondo.appendChild(planeta);
+
+  // El planeta queda justo debajo de los pies del astronauta
+  const astronauta = document.getElementById("kuxtal-human-svg");
+  function acomodar() {
+    if (!astronauta) return;
+    const caja = astronauta.getBoundingClientRect();
+    const escenario = fondo.getBoundingClientRect();
+    planeta.style.top = (caja.top - escenario.top + caja.height * 0.88) + "px";
+    planeta.style.bottom = "auto";
+  }
+  acomodar();
+  new ResizeObserver(acomodar).observe(fondo);
 }
 
 // ===================== ARRANQUE =====================
@@ -190,6 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (crew) crew.addEventListener("change", () => ondaEscaneo());
 });
 
+// Cada vez que Lili evalúa un chequeo: onda del color del resultado
 document.addEventListener("kuxtal-evaluado", (evento) => {
   ondaEscaneo(peorDeLista(evento.detail && evento.detail.resultados));
 });
