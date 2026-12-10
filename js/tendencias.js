@@ -131,9 +131,11 @@ function pintarAlertas() {
       + "<strong>" + fraseTendencia(t) + "</strong></div>"
       + '<p class="ew-series">' + serie + ' <span class="ew-next">→ next ≈ ' + textoValor(t.prevision, ind.unidad)
       + ' <b style="color:' + COLOR_PREVISION[t.colorPrevisto] + '">' + ETIQUETAS[t.colorPrevisto] + "</b></span></p>"
+      + '<details class="ew-more"><summary>Learn more</summary>'
       + (ind.por_que ? '<p><b>Why it matters:</b> ' + ind.por_que + "</p>" : "")
       + '<p><b>Act now:</b> ' + recomendacion + "</p>"
       + (ind.como_medir ? '<p><b>Measure it right:</b> ' + ind.como_medir + "</p>" : "")
+      + "</details>"
       + '<button type="button" class="ew-link" data-indicador="' + ind.id + '">See trend ↓</button>'
       + "</div>";
   }
