@@ -69,19 +69,37 @@ function dibujarGrafica(idIndicador) {
   const alto = Math.max(ind.amarillo[1], ind.verde[1]);
   const margen = (alto - bajo) * 0.25;
 
+  // Forecast (tendencias.js): dashed segment from the last value to the predicted next one
+  const tendencia = typeof analizarTendencia === "function"
+    ? analizarTendencia(idIndicador, tripulanteActual()) : null;
+  const etiquetas = datos.map(c => c.hora ? c.fecha.slice(5) + " " + c.hora : c.fecha.slice(5));
+  const valores = datos.map(c => c[idIndicador]);
+  const series = [{
+    label: ind.nombre + " (" + ind.unidad + ")",
+    data: valores,
+    borderColor: "#1565c0",
+    backgroundColor: "#1565c0",
+    tension: 0.2
+  }];
+  if (tendencia) {
+    const colorPrevision = COLOR_PREVISION[tendencia.colorPrevisto];
+    etiquetas.push("Next (forecast)");
+    series.push({
+      label: "Forecast",
+      data: valores.map((v, i) => (i === valores.length - 1 ? v : null)).concat([tendencia.prevision]),
+      borderColor: colorPrevision,
+      backgroundColor: colorPrevision,
+      borderDash: [6, 4],
+      pointRadius: valores.map(() => 0).concat([6]),
+      pointStyle: "triangle",
+      spanGaps: false
+    });
+  }
+
   if (grafica) grafica.destroy();
   grafica = new Chart(lienzo, {
     type: "line",
-    data: {
-        labels: datos.map(c => c.hora ? c.fecha.slice(5) + " " + c.hora : c.fecha.slice(5)),
-      datasets: [{
-        label: ind.nombre + " (" + ind.unidad + ")",
-        data: datos.map(c => c[idIndicador]),
-        borderColor: "#1565c0",
-        backgroundColor: "#1565c0",
-        tension: 0.2
-      }]
-    },
+    data: { labels: etiquetas, datasets: series },
     options: {
       responsive: true,
       scales: { y: { suggestedMin: bajo - margen, suggestedMax: alto + margen } },
@@ -106,6 +124,7 @@ function llenarSelector() {
 }
 
 function actualizarGrafica() {
+  if (typeof pintarAlertas === "function") pintarAlertas();   // Early Warning panel (tendencias.js)
   const selector = document.getElementById("indicador-grafica");
   if (selector && selector.value) dibujarGrafica(selector.value);
 }

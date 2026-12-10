@@ -3,7 +3,7 @@
 
 // Ids of the input fields (must match the HTML)
 const CAMPOS = ["presion_sistolica", "presion_diastolica", "frecuencia_cardiaca",
-                "temperatura", "glucosa", "sueno", "animo"];
+                "temperatura", "glucosa", "sueno", "animo", "ejercicio", "dolor"];
 
 const COLORES = { verde: "#2e7d32", amarillo: "#f9a825", rojo: "#c62828" };
 const ETIQUETAS = { verde: "GREEN", amarillo: "YELLOW", rojo: "RED" };
@@ -38,7 +38,15 @@ const INDICADORES_RESPALDO = [
   { id: "animo", nombre: "Mood", unidad: "/10", sistema: "mente",
     verde: [7, 10], amarillo: [5, 6],
     recomendacion_amarillo: "Take a break and talk with your crew.",
-    recomendacion_rojo: "Schedule a talk with the psychological support team." }
+    recomendacion_rojo: "Schedule a talk with the psychological support team." },
+  { id: "ejercicio", nombre: "Daily Exercise", unidad: "min", sistema: "musculo",
+    verde: [90, 240], amarillo: [45, 300],
+    recomendacion_amarillo: "Add a short resistance session today to reach at least 90 minutes.",
+    recomendacion_rojo: "Exercise time is outside the safe range. Plan your session with the crew medical officer." },
+  { id: "dolor", nombre: "Muscle and Joint Pain", unidad: "/10", sistema: "articulaciones",
+    verde: [0, 2], amarillo: [3, 5],
+    recomendacion_amarillo: "Stretch, apply cold and rate it again tomorrow.",
+    recomendacion_rojo: "Stop resistance exercise and ask the crew medical officer for an exam." }
 ];
 
 let indicadores = [];
@@ -60,7 +68,8 @@ async function cargarIndicadores() {
 const LIMITES = {
   presion_sistolica: [50, 250], presion_diastolica: [30, 150],
   frecuencia_cardiaca: [20, 250], temperatura: [30, 45],
-  glucosa: [20, 600], sueno: [0, 24], animo: [0, 10]
+  glucosa: [20, 600], sueno: [0, 24], animo: [0, 10],
+  ejercicio: [0, 600], dolor: [0, 10]
 };
 
 // Which crew member is selected (if there is no list, "A")
@@ -114,6 +123,11 @@ function guardarChequeo(chequeo) {
   }
 }
 
+// Writes a value with its unit: "7 h", "120 min", but "3/10" for scores
+function conUnidad(valor, unidad) {
+  return String(unidad).startsWith("/") ? valor + unidad : valor + " " + unidad;
+}
+
 // 4. Show the traffic light on the page
 function mostrarResultados(resultados) {
   const contenedor = document.getElementById("resultados");
@@ -129,13 +143,16 @@ function mostrarResultados(resultados) {
   html += '<ul style="list-style:none; padding:0">';
   for (const r of resultados) {
     html += '<li style="margin:8px 0; padding:8px; border-left:8px solid ' + COLORES[r.color] + '">'
-         + "<strong>" + r.nombre + ":</strong> " + r.valor + " " + r.unidad
+         + "<strong>" + r.nombre + ":</strong> " + conUnidad(r.valor, r.unidad)
          + ' — <span style="color:' + COLORES[r.color] + '; font-weight:bold">' + ETIQUETAS[r.color] + "</span>"
          + "<br>" + r.recomendacion
          + (r.url_nasa && r.color !== "verde"
              ? '<br><small>Why it matters: ' + (r.por_que || "") + ' <a href="' + r.url_nasa
                + '" target="_blank" rel="noopener" style="color:#64b5f6; text-decoration:underline">NASA HRP: '
                + r.riesgo_nasa + "</a></small>"
+             : "")
+         + (r.como_medir && r.color !== "verde"
+             ? '<br><small>Measure it right: ' + r.como_medir + "</small>"
              : "")
          + "</li>";
   }
@@ -158,9 +175,17 @@ function evaluar() {
   if (resultados.length > 0) guardarChequeo(chequeo);
   if (typeof actualizarGrafica === "function") actualizarGrafica();
 
+  // Early warning: trends that could turn worse at the next check-in (tendencias.js)
+  const alertas = typeof alertasTempranas === "function" ? alertasTempranas(chequeo.tripulante) : [];
+  if (alertas.length > 0) {
+    document.getElementById("resultados").insertAdjacentHTML("afterbegin",
+      '<p class="ew-note"><strong>Early warning:</strong> ' + alertas.length
+      + " indicator(s) are trending toward a worse color. See the Early Warning panel.</p>");
+  }
+
   // Notify the rest of the page (body map, cards, status)
   document.dispatchEvent(new CustomEvent("kuxtal-evaluado", {
-    detail: { resultados: resultados, porSistema: estadoPorSistema(resultados) }
+    detail: { resultados: resultados, porSistema: estadoPorSistema(resultados), alertas: alertas }
   }));
 }
 

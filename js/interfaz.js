@@ -7,7 +7,8 @@ const ZONAS = {
   neck: ["inmune"],
   thorax: ["corazon"],
   abdomen: ["nutricion"],
-  arms: [], legs: [], joints: []   // todavía sin indicador: se quedan grises
+  arms: ["musculo"], legs: ["musculo"],   // ejercicio diario (huesos y músculos)
+  joints: ["articulaciones"]               // dolor muscular y articular
 };
 
 // Lili dice los colores en español; mi CSS los usa en inglés
@@ -27,13 +28,15 @@ const NOMBRE_ZONA = {
   arms: "Arms — Muscles", legs: "Legs — Bones and muscles", joints: "Knees — Bones and joints"
 };
 
-// Los 5 sistemas de la lista "Body Systems" y en qué zona del cuerpo están
+// Los 7 sistemas de la lista "Body Systems" y en qué zona del cuerpo están
 const SISTEMAS = {
   corazon: { nombre: "Heart", zona: "thorax" },
   inmune: { nombre: "Immune", zona: "neck" },
   nutricion: { nombre: "Nutrition", zona: "abdomen" },
   sueno: { nombre: "Sleep", zona: "head" },
-  mente: { nombre: "Mind", zona: "head" }
+  mente: { nombre: "Mind", zona: "head" },
+  musculo: { nombre: "Muscles", zona: "legs" },
+  articulaciones: { nombre: "Joints", zona: "joints" }
 };
 
 // Aquí guardo los últimos resultados, para usarlos cuando den clic en el cuerpo

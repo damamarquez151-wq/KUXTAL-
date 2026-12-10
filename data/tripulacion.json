@@ -8,7 +8,9 @@
     "temperatura": 36.6,
     "glucosa": 88,
     "sueno": 7.5,
-    "animo": 8
+    "animo": 8,
+    "ejercicio": 120,
+    "dolor": 1
   },
   {
     "tripulante": "A",
@@ -19,7 +21,9 @@
     "temperatura": 36.7,
     "glucosa": 92,
     "sueno": 6.0,
-    "animo": 6
+    "animo": 6,
+    "ejercicio": 90,
+    "dolor": 2
   },
   {
     "tripulante": "A",
@@ -30,7 +34,9 @@
     "temperatura": 36.8,
     "glucosa": 95,
     "sueno": 5.0,
-    "animo": 5
+    "animo": 5,
+    "ejercicio": 60,
+    "dolor": 3
   },
   {
     "tripulante": "A",
@@ -41,7 +47,9 @@
     "temperatura": 36.9,
     "glucosa": 97,
     "sueno": 4.5,
-    "animo": 3
+    "animo": 3,
+    "ejercicio": 40,
+    "dolor": 4
   },
   {
     "tripulante": "A",
@@ -52,7 +60,9 @@
     "temperatura": 36.6,
     "glucosa": 90,
     "sueno": 7.0,
-    "animo": 7
+    "animo": 7,
+    "ejercicio": 100,
+    "dolor": 2
   },
   {
     "tripulante": "B",
@@ -63,7 +73,9 @@
     "temperatura": 36.9,
     "glucosa": 81,
     "sueno": 8.3,
-    "animo": 9
+    "animo": 9,
+    "ejercicio": 130,
+    "dolor": 1
   },
   {
     "tripulante": "B",
@@ -74,7 +86,9 @@
     "temperatura": 36.8,
     "glucosa": 95,
     "sueno": 8.3,
-    "animo": 8
+    "animo": 8,
+    "ejercicio": 118,
+    "dolor": 1
   },
   {
     "tripulante": "B",
@@ -85,7 +99,9 @@
     "temperatura": 36.3,
     "glucosa": 80,
     "sueno": 7.2,
-    "animo": 7
+    "animo": 7,
+    "ejercicio": 105,
+    "dolor": 2
   },
   {
     "tripulante": "B",
@@ -96,7 +112,9 @@
     "temperatura": 36.7,
     "glucosa": 84,
     "sueno": 7.6,
-    "animo": 8
+    "animo": 8,
+    "ejercicio": 96,
+    "dolor": 2
   },
   {
     "tripulante": "B",
@@ -107,7 +125,9 @@
     "temperatura": 36.7,
     "glucosa": 88,
     "sueno": 7.1,
-    "animo": 9
+    "animo": 9,
+    "ejercicio": 91,
+    "dolor": 2
   },
   {
     "tripulante": "C",
@@ -118,7 +138,9 @@
     "temperatura": 36.5,
     "glucosa": 89,
     "sueno": 7.2,
-    "animo": 8
+    "animo": 8,
+    "ejercicio": 110,
+    "dolor": 1
   },
   {
     "tripulante": "C",
@@ -129,7 +151,9 @@
     "temperatura": 36.6,
     "glucosa": 82,
     "sueno": 6.5,
-    "animo": 7
+    "animo": 7,
+    "ejercicio": 95,
+    "dolor": 1
   },
   {
     "tripulante": "C",
@@ -140,7 +164,9 @@
     "temperatura": 36.6,
     "glucosa": 95,
     "sueno": 5.8,
-    "animo": 6
+    "animo": 6,
+    "ejercicio": 80,
+    "dolor": 2
   },
   {
     "tripulante": "C",
@@ -151,7 +177,9 @@
     "temperatura": 36.7,
     "glucosa": 95,
     "sueno": 5.2,
-    "animo": 5
+    "animo": 5,
+    "ejercicio": 70,
+    "dolor": 2
   },
   {
     "tripulante": "C",
@@ -162,6 +190,8 @@
     "temperatura": 36.8,
     "glucosa": 96,
     "sueno": 4.6,
-    "animo": 3
+    "animo": 3,
+    "ejercicio": 55,
+    "dolor": 3
   }
 ]

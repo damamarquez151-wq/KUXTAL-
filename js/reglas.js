@@ -46,7 +46,8 @@ function evaluarChequeo(chequeo, indicadores) {
       fuente: ind.fuente,
       por_que: ind.por_que,          // why it matters (NASA HRP)
       riesgo_nasa: ind.riesgo_nasa,  // NASA HRP risk name
-      url_nasa: ind.url_nasa         // link to the NASA HRP risk page
+      url_nasa: ind.url_nasa,        // link to the NASA HRP risk page
+      como_medir: ind.como_medir     // how to measure it correctly
     });
   }
   return resultados;

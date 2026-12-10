@@ -21,7 +21,8 @@
     "peligro_nasa": "Gravity Fields",
     "url_peligro": "https://www.nasa.gov/hrp/hazard-gravity-fields/",
     "por_que": "Without gravity, blood shifts and the heart and blood vessels work differently. NASA studies whether this raises the chance of cardiovascular events.",
-    "fuente": "NASA Human Research Program; OCHMO-STD-100.1A (NASA Astronaut Medical Standards)"
+    "fuente": "NASA Human Research Program; OCHMO-STD-100.1A (NASA Astronaut Medical Standards)",
+    "como_medir": "Sit still for 5 minutes with your arm at heart level, and do not talk while measuring."
   },
   {
     "id": "presion_diastolica",
@@ -45,7 +46,8 @@
     "peligro_nasa": "Gravity Fields",
     "url_peligro": "https://www.nasa.gov/hrp/hazard-gravity-fields/",
     "por_que": "Without gravity, blood shifts and the heart and blood vessels work differently. NASA studies whether this raises the chance of cardiovascular events.",
-    "fuente": "NASA Human Research Program; OCHMO-STD-100.1A (NASA Astronaut Medical Standards)"
+    "fuente": "NASA Human Research Program; OCHMO-STD-100.1A (NASA Astronaut Medical Standards)",
+    "como_medir": "Sit still for 5 minutes with your arm at heart level, and do not talk while measuring."
   },
   {
     "id": "frecuencia_cardiaca",
@@ -69,7 +71,8 @@
     "peligro_nasa": "Gravity Fields",
     "url_peligro": "https://www.nasa.gov/hrp/hazard-gravity-fields/",
     "por_que": "Without gravity, blood shifts and the heart and blood vessels work differently. NASA studies whether this raises the chance of cardiovascular events.",
-    "fuente": "NASA-STD-3001 Vol. 1 (Crew Health)"
+    "fuente": "NASA-STD-3001 Vol. 1 (Crew Health)",
+    "como_medir": "Measure at rest, before exercise or caffeine, for a full minute."
   },
   {
     "id": "temperatura",
@@ -93,7 +96,8 @@
     "peligro_nasa": "Hostile/Closed Environments",
     "url_peligro": "https://www.nasa.gov/hrp/hazard-hostile-closed-environments/",
     "por_que": "Spaceflight stress can weaken immune defenses and wake up dormant viruses, so a fever can be an early sign of infection inside a closed cabin.",
-    "fuente": "NASA Human Research Program — The Human Body in Space"
+    "fuente": "NASA Human Research Program — The Human Body in Space",
+    "como_medir": "Measure before eating or drinking, and not right after exercise."
   },
   {
     "id": "glucosa",
@@ -117,7 +121,8 @@
     "peligro_nasa": "Distance from Earth",
     "url_peligro": "https://www.nasa.gov/hrp/hazard-distance-from-earth/",
     "por_que": "On long missions crews depend on stored food. Blood sugar helps show whether an astronaut is eating enough and getting balanced nutrition.",
-    "fuente": "NASA Nutritional Biochemistry Laboratory"
+    "fuente": "NASA Nutritional Biochemistry Laboratory",
+    "como_medir": "Measure fasting, before your first meal, with clean and dry hands."
   },
   {
     "id": "sueno",
@@ -141,7 +146,8 @@
     "peligro_nasa": "Isolation and Confinement",
     "url_peligro": "https://www.nasa.gov/hrp/hazard-isolation-and-confinement/",
     "por_que": "Crews face chronic sleep loss, heavy workloads and disrupted body clocks, which can reduce performance and health.",
-    "fuente": "NASA-STD-3001 Vol. 1 (Crew Health)"
+    "fuente": "NASA-STD-3001 Vol. 1 (Crew Health)",
+    "como_medir": "Count only the time you were actually asleep, not the time resting awake."
   },
   {
     "id": "animo",
@@ -165,6 +171,57 @@
     "peligro_nasa": "Isolation and Confinement",
     "url_peligro": "https://www.nasa.gov/hrp/hazard-isolation-and-confinement/",
     "por_que": "Isolation, radiation and distance from Earth can affect mental health. Tracking mood daily helps spot problems early.",
-    "fuente": "NASA Behavioral Health and Performance (BHP) Element"
+    "fuente": "NASA Behavioral Health and Performance (BHP) Element",
+    "como_medir": "Answer honestly: how did you feel most of the day?"
+  },
+  {
+    "id": "ejercicio",
+    "nombre": "Daily Exercise",
+    "unidad": "min",
+    "sistema": "musculo",
+    "categoria": "musculoskeletal",
+    "verde": [
+      90,
+      240
+    ],
+    "amarillo": [
+      45,
+      300
+    ],
+    "rojo": "<45 or >300",
+    "recomendacion_amarillo": "Add a short resistance session today (squats or the resistive exercise device) to reach at least 90 minutes.",
+    "recomendacion_rojo": "Exercise time is outside the safe range. Plan your session with the crew medical officer.",
+    "riesgo_nasa": "Counteracting Bone and Muscle Loss in Microgravity",
+    "url_nasa": "https://www.nasa.gov/missions/station/iss-research/counteracting-bone-and-muscle-loss-in-microgravity/",
+    "peligro_nasa": "Gravity Fields",
+    "url_peligro": "https://www.nasa.gov/hrp/hazards/",
+    "por_que": "Without gravity, weight-bearing bones can lose about 1% of their density per month and muscles weaken. Crews exercise about two hours a day to prevent it.",
+    "como_medir": "Count only active time on the treadmill, bike or resistance device.",
+    "fuente": "NASA ISS Research (crews exercise about 2 hours a day); green threshold of 90 min set by the team"
+  },
+  {
+    "id": "dolor",
+    "nombre": "Muscle and Joint Pain",
+    "unidad": "/10",
+    "sistema": "articulaciones",
+    "categoria": "musculoskeletal",
+    "verde": [
+      0,
+      2
+    ],
+    "amarillo": [
+      3,
+      5
+    ],
+    "rojo": "6 to 10",
+    "recomendacion_amarillo": "Stretch, apply cold, reduce the load on the painful area and rate it again tomorrow.",
+    "recomendacion_rojo": "Stop resistance exercise and ask the crew medical officer for an exam.",
+    "riesgo_nasa": "Counteracting Bone and Muscle Loss in Microgravity",
+    "url_nasa": "https://www.nasa.gov/missions/station/iss-research/counteracting-bone-and-muscle-loss-in-microgravity/",
+    "peligro_nasa": "Gravity Fields",
+    "url_peligro": "https://www.nasa.gov/hrp/hazards/",
+    "por_que": "Bone and muscle loss in microgravity raise the risk of injury. Pain that keeps growing can be an early sign of a problem.",
+    "como_medir": "0 = no pain, 10 = worst pain imaginable. Rate the strongest muscle or joint pain you felt today.",
+    "fuente": "0-10 Numeric Rating Scale for pain (general clinical scale); NASA ISS Research on bone and muscle loss"
   }
 ]
