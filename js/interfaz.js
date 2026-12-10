@@ -286,6 +286,7 @@ function pintarAmbiente() {
   const ambiente = Environment.current();
   document.getElementById("habitat-subtitle").textContent = SUBTITULO_AMBIENTE[ambiente.id];
   document.getElementById("comms-delay").textContent = textoRetraso(ambiente.delaySeconds);
+  document.body.dataset.env = ambiente.id;   // cambia la paleta de colores según el ambiente
 }
 
 // Botón rojo "ESCALATE ALERT": confirma el envío, con el retraso y qué hacer

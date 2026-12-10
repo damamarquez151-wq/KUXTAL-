@@ -290,3 +290,96 @@ button:focus-visible, select:focus-visible, input:focus-visible, .zones-list li:
 /* ===== Jesus's environment info (js/environment.js) in the left panel ===== */
 #environment-info ul { margin: 0 !important; padding-left: 1rem !important; font-size: 0.74rem; color: var(--text); }
 #environment-info li { margin-bottom: 0.2rem; }
+/* ===================================================================
+   COLORES POR AMBIENTE DE MISIÓN (presentación escolar) — Carlos
+   ISS = Aurora Holográfica · Luna = plata lunar · Marte = arena y óxido.
+   Verde, amarillo y rojo NO cambian: son el semáforo.
+   Para quitarlo, borra desde aquí hasta el final del archivo.
+   =================================================================== */
+
+/* Transición suave al cambiar de ambiente */
+body, .glass-card, .vital-tile, .sub-card, .protocol-box, .btn-checkin, .earth-glow, #kuxtal-body-img {
+  transition: background 0.8s ease, border-color 0.8s ease, box-shadow 0.8s ease, color 0.8s ease, filter 0.8s ease;
+}
+.brand-area h1 { -webkit-background-clip: text; background-clip: text; color: transparent; }
+.protocol-box { border-left: 3px solid; }
+
+/* ---------- ISS: Aurora Holográfica (turquesa aurora + violetas) ---------- */
+body[data-env="iss"] {
+  --bg-deep: #070618; --glass: rgba(22, 16, 52, 0.70); --glass-border: rgba(167, 139, 250, 0.32);
+  --text: #f3f0ff; --muted: #b9b3dc; --cyan: #5eead4; --acento2: #a855f7;
+  background:
+    radial-gradient(ellipse 70% 40% at 20% 0%, rgba(45, 212, 191, 0.22), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 85% 10%, rgba(168, 85, 247, 0.22), transparent 70%),
+    radial-gradient(circle at 8% 85%, rgba(124, 58, 237, 0.35), transparent 45%),
+    linear-gradient(160deg, #050414 0%, #120c30 50%, #06121c 100%);
+}
+body[data-env="iss"] .earth-glow { background: radial-gradient(circle at 65% 35%, #5eead4 0%, #7c3aed 50%, #0b0820 78%); box-shadow: 0 0 90px rgba(94, 234, 212, 0.30), 0 0 160px rgba(168, 85, 247, 0.25); }
+body[data-env="iss"] .brand-area h1 { background-image: linear-gradient(90deg, #5eead4, #a78bfa 55%, #e879f9); }
+body[data-env="iss"] .btn-checkin { background: linear-gradient(135deg, #0d9488, #7c3aed 60%, #c026d3); color: #ffffff; border-color: #c4b5fd; }
+body[data-env="iss"] #kuxtal-human-svg > circle[stroke] { stroke: #a78bfa; }
+body[data-env="iss"] #holoAura stop:nth-child(2) { stop-color: #7c3aed; }
+
+/* ---------- LUNA: plata lunar (gris, frío y tranquilo) ---------- */
+body[data-env="moon"] {
+  --bg-deep: #0b0d12; --glass: rgba(26, 30, 40, 0.74); --glass-border: rgba(210, 219, 230, 0.26);
+  --text: #f5f7fa; --muted: #aab4c3; --cyan: #d2dbe6; --acento2: #8b9bb8;
+  background:
+    radial-gradient(ellipse 70% 40% at 80% 0%, rgba(210, 219, 230, 0.12), transparent 70%),
+    radial-gradient(circle at 8% 85%, rgba(139, 155, 184, 0.28), transparent 45%),
+    linear-gradient(160deg, #07080c 0%, #161a23 55%, #0b0d12 100%);
+}
+body[data-env="moon"] .earth-glow { background: radial-gradient(circle at 65% 35%, #f5f7fa 0%, #9aa5b5 40%, #3c4452 62%, #0b0d12 78%); box-shadow: 0 0 90px rgba(210, 219, 230, 0.25); }
+body[data-env="moon"] #kuxtal-body-img { filter: grayscale(1) brightness(1.35); }
+
+/* ---------- MARTE: arena y óxido (cálido y lejano) ---------- */
+body[data-env="mars"] {
+  --bg-deep: #140806; --glass: rgba(44, 18, 14, 0.74); --glass-border: rgba(240, 176, 132, 0.30);
+  --text: #fff3ea; --muted: #d9b3a0; --cyan: #f0b084; --acento2: #b4532a;
+  background:
+    radial-gradient(ellipse 70% 40% at 20% 0%, rgba(240, 176, 132, 0.16), transparent 70%),
+    radial-gradient(circle at 8% 85%, rgba(180, 83, 42, 0.42), transparent 45%),
+    linear-gradient(160deg, #0e0504 0%, #2a0f0a 55%, #140806 100%);
+}
+body[data-env="mars"] .earth-glow { background: radial-gradient(circle at 65% 35%, #f6c39c 0%, #c2532b 42%, #5a1d10 64%, #140806 80%); box-shadow: 0 0 90px rgba(194, 83, 43, 0.40); }
+body[data-env="mars"] #kuxtal-body-img { filter: sepia(1) saturate(2.2) hue-rotate(-12deg) brightness(1.05); }
+
+/* ---------- Lo que comparten los 3: usa los colores de cada ambiente ---------- */
+body[data-env] .brand-area h1 { background-color: transparent; }
+body[data-env="moon"] .brand-area h1, body[data-env="mars"] .brand-area h1 { background-image: linear-gradient(90deg, var(--cyan), var(--acento2)); }
+body[data-env="moon"] .btn-checkin, body[data-env="mars"] .btn-checkin { background: linear-gradient(135deg, var(--acento2), var(--cyan)); color: var(--bg-deep); border-color: var(--text); }
+body[data-env] .hud-select, body[data-env] .modal-form input, body[data-env] .modal-form select { background: var(--bg-deep); }
+body[data-env] .legend-list, body[data-env] .sub-card, body[data-env] .detail-sheet,
+body[data-env] #resultados:not(:empty) { background: color-mix(in srgb, var(--bg-deep) 85%, transparent); border-color: var(--glass-border); }
+body[data-env] .protocol-box { background: color-mix(in srgb, var(--bg-deep) 70%, transparent); border-image: linear-gradient(var(--cyan), var(--acento2)) 1; }
+body[data-env] .vital-tile, body[data-env] #resultados li { background: var(--glass); }
+body[data-env] .modal-box { background: color-mix(in srgb, var(--bg-deep) 80%, var(--acento2)); }
+body[data-env] #kuxtal-human-svg g[aria-hidden="true"] { stroke: var(--cyan); }
+body[data-env="moon"] #kuxtal-human-svg > circle[stroke], body[data-env="mars"] #kuxtal-human-svg > circle[stroke] { stroke: var(--cyan); }
+body[data-env] #holoAura stop:first-child { stop-color: var(--cyan); }
+body[data-env="moon"] #holoAura stop:nth-child(2), body[data-env="mars"] #holoAura stop:nth-child(2) { stop-color: var(--acento2); }
+body[data-env] #lungGrad stop:first-child { stop-color: var(--cyan); }
+body[data-env] #lungGrad stop:last-child { stop-color: var(--acento2); }
+body[data-env] #kuxtal-human-svg { filter: drop-shadow(0 0 14px color-mix(in srgb, var(--cyan) 30%, transparent)) drop-shadow(0 0 28px color-mix(in srgb, var(--acento2) 25%, transparent)); }
+
+/* ---------- Pulido: cuerpo más grande, tarjetas y animaciones ---------- */
+.body-stage { min-height: 520px; padding-top: 1.6rem; }
+#kuxtal-human-svg { max-width: 430px; max-height: 600px; }
+.body-node { transition: transform 0.2s ease; transform-box: fill-box; transform-origin: center; }
+.body-node:hover { transform: scale(1.35); }
+.detail-sheet { margin: 0 0.4rem 0.4rem; padding: 0.85rem 1rem; border-radius: 12px; }
+.detail-top strong { font-size: 0.92rem; }
+.detail-row .detail-sys { font-size: 0.8rem; }
+.detail-row p { font-size: 0.76rem; line-height: 1.45; }
+.glass-card:hover { border-color: color-mix(in srgb, var(--cyan) 50%, transparent); }
+.vital-tile { padding: 0.55rem 0.65rem; border-radius: 10px; }
+.vital-tile:hover { transform: translateY(-2px); }
+.tile-val strong { font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.zones-list li { padding: 0.38rem 0.5rem; font-size: 0.76rem; }
+.status-ring { animation: respira 3s ease-in-out infinite; }
+@keyframes respira { 50% { transform: scale(1.03); } }
+.hud-layout > .glass-card { animation: aparece 0.6s ease both; }
+.hud-layout > .glass-card:nth-child(2) { animation-delay: 0.12s; }
+.hud-layout > .glass-card:nth-child(3) { animation-delay: 0.24s; }
+@keyframes aparece { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .status-ring, .hud-layout > .glass-card { animation: none; } }
