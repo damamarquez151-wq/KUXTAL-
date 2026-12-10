@@ -125,3 +125,10 @@ body[data-env="mars"] .kx-nubes {
 .body-node:hover { transform: none; }
 .body-node .node-core { transition: transform 0.2s ease; transform-box: fill-box; transform-origin: center; }
 .body-node:hover .node-core { transform: scale(1.45); }
+
+
+/* Arreglo 3: del planeta solo se ve el horizonte (se desvanece hacia abajo) */
+.kx-planeta {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 110px, transparent 230px);
+  mask-image: linear-gradient(to bottom, #000 0, #000 110px, transparent 230px);
+}
