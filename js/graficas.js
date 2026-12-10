@@ -16,8 +16,17 @@ async function cargarTripulacion() {
   }
 }
 
-// Joins the simulated data with the saved check-ins, sorted by date
+// Mission replay (mision.js): position of the last check-in to show. null = show everything
+let diaVisible = null;
+
+// The check-ins as of the day being replayed (or all of them)
 function historial(tripulante) {
+  const todos = historialCompleto(tripulante);
+  return diaVisible === null ? todos : todos.slice(0, diaVisible + 1);
+}
+
+// Joins the simulated data with the saved check-ins, sorted by date
+function historialCompleto(tripulante) {
   const todos = datosTripulacion.concat(obtenerChequeos());
   return todos
     .filter(c => c.tripulante === tripulante)
