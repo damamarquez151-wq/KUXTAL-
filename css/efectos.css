@@ -119,3 +119,9 @@ body[data-env="mars"] .kx-nubes {
 
 /* En celular el planeta se hace más chico */
 @media (max-width: 760px) { .kx-planeta { --tam: 480px; } }
+
+
+/* ===== Arreglo: los puntos dobles (codos, piernas, rodillas) ya no tiemblan ===== */
+.body-node:hover { transform: none; }
+.body-node .node-core { transition: transform 0.2s ease; transform-box: fill-box; transform-origin: center; }
+.body-node:hover .node-core { transform: scale(1.45); }
