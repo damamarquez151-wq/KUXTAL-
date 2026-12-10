@@ -479,3 +479,18 @@ body::before {
 .ew-note { background: rgba(245, 158, 11, 0.14); border-left: 3px solid var(--yellow); border-radius: 6px; padding: 0.45rem 0.6rem; margin-bottom: 0.5rem; font-size: 0.78rem; }
 .chart-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin-top: 0.4rem; font-size: 0.64rem; color: var(--muted); }
 @keyframes ew-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Early Warning: compact cards with "Learn more" (Lili) */
+.ew-more { margin-top: 0.3rem; }
+.ew-more summary { display: inline-block; cursor: pointer; color: var(--cyan); font-size: 0.68rem; font-weight: 700; list-style: none; user-select: none; }
+.ew-more summary::-webkit-details-marker { display: none; }
+.ew-more summary::after { content: " ▾"; display: inline-block; transition: transform 0.25s ease; }
+.ew-more[open] summary::after { transform: rotate(180deg); }
+.ew-more[open] > p { animation: ew-in 0.35s ease-out; }
+
+/* Vital Signs: real mini charts drawn by graficas.js (Lili) */
+.mini-wave .spark { stroke-dasharray: 100; stroke-dashoffset: 100; animation: spark-draw 1s ease-out forwards; }
+.mini-wave .spark-dot { opacity: 0; animation: spark-dot 0.3s ease-out 0.9s forwards; }
+@keyframes spark-draw { to { stroke-dashoffset: 0; } }
+@keyframes spark-dot { to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mini-wave .spark, .mini-wave .spark-dot, .ew-card { animation: none; stroke-dashoffset: 0; opacity: 1; } }
