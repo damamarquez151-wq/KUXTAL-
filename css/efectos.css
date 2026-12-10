@@ -1,3 +1,5 @@
+/* Tipografía: Space Grotesk (textos) + JetBrains Mono (números) */
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 /* efectos.css — Animaciones extra de KUXTAL (Carlos). Va junto con js/efectos.js */
 
 /* ===== 1. Efecto "viaje" al cambiar de ambiente ===== */
@@ -131,4 +133,17 @@ body[data-env="mars"] .kx-nubes {
 .kx-planeta {
   -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 110px, transparent 230px);
   mask-image: linear-gradient(to bottom, #000 0, #000 110px, transparent 230px);
+}
+
+/* ===== Tipografía ===== */
+body { font-family: "Space Grotesk", "Segoe UI", system-ui, sans-serif; }
+/* Botones, listas y casillas usan la misma letra */
+button, input, select, textarea { font-family: inherit; }
+/* Títulos un poco más compactos */
+h1, h2, .card-heading { letter-spacing: -0.01em; }
+/* Números con letra de computadora */
+.tile-val strong, #comms-delay, .crew-count strong {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
